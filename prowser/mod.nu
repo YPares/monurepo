@@ -483,7 +483,8 @@ export def default-keybindings [
     [alt         $chrs.reset         (cmd $'($prefix)reset')]
     [alt         $chrs.drop          (cmd $'($prefix)drop')]
     [alt         $chrs.drop_others   (cmd $'($prefix)drop --others')]
-  ] | insert mode emacs | flatten modifier keycode
+  ] | flatten keycode
+  | insert mode [emacs vi_insert helix_insert]
 }
 
 export alias each = __each

@@ -168,5 +168,5 @@ export def default-keybindings [--prefix = "enverlay "] {
 
     [alt      char_a  (cmd $'($prefix)toggle')]
     [alt      char_e  (cmd $'($prefix)load')]
-  ] | insert mode emacs
+  ] | insert mode [emacs vi_insert helix_insert]
 }

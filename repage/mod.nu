@@ -168,6 +168,6 @@ export def default-keybindings [] {
     [alt         char_x (cmd $'print ""; repage -s')]
     [control_alt char_s (cmd $'repage -v less')]
     [control_alt char_x (cmd $'repage -v explore')]
-  ] | insert mode emacs
+  ] | insert mode [emacs vi_insert helix_insert]
 }
 

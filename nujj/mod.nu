@@ -35,5 +35,5 @@ export def default-keybindings [--prefix = "nujj "] {
     [control_alt char_n  (cmd $'($prefix)commandline describe')]
     [alt char_f          (cmd $"($prefix)prowser 'heads\(::@ ~ empty\())'")]
     [control_alt char_f  (cmd $"($prefix)prowser 'reachable\(@,mutable\())'")]
-  ] | insert mode emacs
+  ] | insert mode [emacs vi_insert helix_insert]
 }
