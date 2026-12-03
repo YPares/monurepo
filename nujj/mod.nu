@@ -28,12 +28,12 @@ def cmd [cmd] {
   {send: ExecuteHostCommand, cmd: $cmd}
 }
 
-export def default-keybindings [--prefix = "nujj "] {
+export def default-keybindings [--prefix = "nujj " --mode = ["emacs"]] {
   [
     [modifier    keycode event];
 
     [control_alt char_n  (cmd $'($prefix)commandline describe')]
     [alt char_f          (cmd $"($prefix)prowser 'heads\(::@ ~ empty\())'")]
     [control_alt char_f  (cmd $"($prefix)prowser 'reachable\(@,mutable\())'")]
-  ] | insert mode [emacs vi_insert helix_insert]
+  ] | insert mode $mode
 }

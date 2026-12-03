@@ -162,11 +162,11 @@ def cmd [cmd] {
   {send: ExecuteHostCommand, cmd: $cmd}
 }
 
-export def default-keybindings [--prefix = "enverlay "] {
+export def default-keybindings [--prefix = "enverlay " --mode = ["emacs"]] {
   [
     [modifier keycode event];
 
     [alt      char_a  (cmd $'($prefix)toggle')]
     [alt      char_e  (cmd $'($prefix)load')]
-  ] | insert mode [emacs vi_insert helix_insert]
+  ] | insert mode $mode
 }

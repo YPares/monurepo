@@ -461,6 +461,7 @@ def cmd [cmd] {
 export def default-keybindings [
   --prefix = "prowser "
     # Set this depending on how prowser is imported in your config.nu
+  --mode = ["emacs"]
 ] {
   let chrs = $env.prowser.keymap |
     transpose dir key |
@@ -483,8 +484,7 @@ export def default-keybindings [
     [alt         $chrs.reset         (cmd $'($prefix)reset')]
     [alt         $chrs.drop          (cmd $'($prefix)drop')]
     [alt         $chrs.drop_others   (cmd $'($prefix)drop --others')]
-  ] | flatten keycode
-  | insert mode [emacs vi_insert helix_insert]
+  ] | flatten keycode | insert mode $mode
 }
 
 export alias each = __each
