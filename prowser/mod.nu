@@ -471,10 +471,10 @@ export def default-keybindings [
     [modifier    keycode             event];
 
     [control     char_f              (cmd $'($prefix)browse-all')]
-    [alt         [left $chrs.left]   (cmd $'($prefix)left')]
-    [alt         [right $chrs.right] (cmd $'($prefix)right')]
-    [alt         [up $chrs.up]       (cmd $'($prefix)up')]
-    [alt         [down $chrs.down]   (cmd $'($prefix)down')]
+    [alt         $chrs.left          (cmd $'($prefix)left')]
+    [alt         $chrs.right         (cmd $'($prefix)right')]
+    [alt         $chrs.up            (cmd $'($prefix)up')]
+    [alt         $chrs.down          (cmd $'($prefix)down')]
     [alt         [home char_-]       (cmd $'($prefix)leftmost')]
     [alt         [end char_+]        (cmd $'($prefix)rightmost')]
     [shift_alt   $chrs.left          (cmd $'($prefix)add $env.PWD')]
