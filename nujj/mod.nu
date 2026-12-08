@@ -33,7 +33,7 @@ export def default-keybindings [--prefix = "nujj " --mode = ["emacs"]] {
     [modifier    keycode event];
 
     [control_alt char_n  (cmd $'($prefix)commandline describe')]
-    [alt char_f          (cmd $"($prefix)prowser 'heads\(::@ ~ empty\())'")]
-    [control_alt char_f  (cmd $"($prefix)prowser 'reachable\(@,mutable\())'")]
+    [control     char_g  (cmd $"($prefix)prowser 'reachable\(@,mutable\())'")]
+    [alt         char_g  (cmd $"($prefix)prowser 'heads\(::@ ~ empty\())'")]
   ] | insert mode $mode
 }
