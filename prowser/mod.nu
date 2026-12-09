@@ -107,7 +107,7 @@ export def --env add [
   --left (-l) # Add new dir(s) to the _left_ of the current dir
   ...args # New dirs
 ] {
-  let args = $args | path expand -n
+  let args = $args | default -e [$env.PWD] | path expand -n
   if $left {
     add-left $args
   } else {
@@ -471,16 +471,16 @@ export def default-keybindings [
     [modifier    keycode             event];
 
     [control     char_f              (cmd $'($prefix)browse-all')]
-    [alt         $chrs.left          (cmd $'($prefix)left')]
-    [alt         $chrs.right         (cmd $'($prefix)right')]
-    [alt         $chrs.up            (cmd $'($prefix)up')]
-    [alt         $chrs.down          (cmd $'($prefix)down')]
+    [alt         [$chrs.left left]   (cmd $'($prefix)left')]
+    [alt         [$chrs.right right] (cmd $'($prefix)right')]
+    [alt         [$chrs.up up]       (cmd $'($prefix)up')]
+    [alt         [$chrs.down down]   (cmd $'($prefix)down')]
     [alt         [home char_-]       (cmd $'($prefix)leftmost')]
     [alt         [end char_+]        (cmd $'($prefix)rightmost')]
-    [shift_alt   $chrs.left          (cmd $'($prefix)add $env.PWD')]
-    [shift_alt   $chrs.right         (cmd $'($prefix)add --left $env.PWD')]
-    [shift_alt   $chrs.up            (cmd $'($prefix)switch-depth')]
-    [shift_alt   $chrs.down          (cmd $'($prefix)switch-depth --backwards')]
+    [shift_alt   [$chrs.left left]   (cmd $'($prefix)add')]
+    [shift_alt   [$chrs.right right] (cmd $'($prefix)add --left')]
+    [shift_alt   [$chrs.up up]       (cmd $'($prefix)switch-depth')]
+    [shift_alt   [$chrs.down down]   (cmd $'($prefix)switch-depth --backwards')]
     [alt         $chrs.reset         (cmd $'($prefix)reset')]
     [alt         $chrs.drop          (cmd $'($prefix)drop')]
     [alt         $chrs.drop_others   (cmd $'($prefix)drop --others')]
