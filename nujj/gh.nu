@@ -23,7 +23,7 @@ export def sync-info [
 ] {
   let jj_repo_config_path = ^jj config path --repo
   let gh_revsets = mk-revsets --num-runs $num_runs
-  open $jj_repo_config_path |
+  try { open $jj_repo_config_path } | default {} |
     upsert revset-aliases {
       default {} | reject -o ...$nugh.GROUPS | merge $gh_revsets 
     } |
